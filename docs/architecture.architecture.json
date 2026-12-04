@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "diagram_type": "architecture",
+  "meta": { "title": "FaceFinder: offline architecture", "output": "architecture.html", "quality_profile": "showcase" },
+  "layout": { "mode": "auto" },
+  "components": [
+    { "id": "ui", "type": "frontend", "label": "Web page", "sublabel": "HTML, CSS, JS" },
+    { "id": "server", "type": "backend", "label": "Local server", "sublabel": "app.py, 127.0.0.1" },
+    { "id": "detect", "type": "backend", "label": "Face detector", "sublabel": "YuNet, 0.2 MB" },
+    { "id": "embed", "type": "backend", "label": "Face embedder", "sublabel": "SFace int8, 10 MB" },
+    { "id": "gallery", "type": "database", "label": "Gallery", "sublabel": "names + vectors, RAM" },
+    { "id": "match", "type": "backend", "label": "Matcher", "sublabel": "cosine similarity" }
+  ],
+  "boundaries": [ { "kind": "region", "label": "One laptop, no internet", "wraps": ["ui", "server", "detect", "embed", "gallery", "match"] } ],
+  "connections": [
+    { "id": "upload", "from": "ui", "to": "server", "label": "photos", "variant": "emphasis" },
+    { "id": "find", "from": "server", "to": "detect", "label": "image" },
+    { "id": "crop", "from": "detect", "to": "embed", "label": "faces" },
+    { "id": "enrol", "from": "embed", "to": "gallery", "label": "folder" },
+    { "id": "probe", "from": "embed", "to": "match", "label": "group" },
+    { "id": "known", "from": "gallery", "to": "match", "label": "vectors" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Flow", "items": ["Folder photos become one vector per name", "Group faces are compared with those vectors", "The page draws boxes from the returned names"] },
+    { "dot": "emerald", "title": "Decision rule", "items": ["0.44 or more: recognised", "0.36 to 0.44: maybe", "Below 0.36: unknown"] },
+    { "dot": "rose", "title": "Privacy", "items": ["Listens on 127.0.0.1 only", "Nothing is written to disk by the app"] }
+  ]
+}
