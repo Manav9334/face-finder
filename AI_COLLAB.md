@@ -1,0 +1,82 @@
+# Working with the AI
+
+Tool: Claude Code (Claude Sonnet 5.5). The AI wrote the code, ran the measurements and drafted
+these documents. The decisions below are separated into the ones I made and the ones the AI
+made that I accepted, so it is clear who did what.
+
+## Shared understanding
+My first prompt asked for Task A, kept simple, fully documented, lightweight enough to deploy
+on edge devices, with a document explaining why each algorithm was chosen. Before building, the
+AI asked me about downloads, app style, behaviour when unsure, and git.
+
+## Decisions I made
+
+### 1. Lightweight and edge deployable
+- AI suggested: (this was my requirement from the first prompt)
+- I decided: small models, CPU only
+- Why: it should be able to run on edge devices
+- Evidence: excerpt 1
+
+### 2. Which models to download and compare
+- AI suggested: download both OpenCV and InsightFace models and compare them
+- I decided: OpenCV models only
+- Why: _TO FILL IN, in my own words_
+- Evidence: excerpt 2. Cost of this choice: InsightFace was never measured.
+
+### 3. Must run on the company's system
+- AI suggested: a local web page or a desktop window
+- I decided: whatever it is, it must be easy to deploy on the company's own system
+- Result: one-click `run.bat`, two packages, models inside the repo (the web page was then the AI's pick)
+- Evidence: excerpt 2
+
+### 4. What to show when unsure
+- AI suggested: say "unknown" (its recommended option)
+- I decided: show "maybe", with the closest name
+- Why: _TO FILL IN, in my own words_
+- Evidence: excerpt 2; thresholds in RESEARCH.md
+
+### 5. Commit every step
+- AI suggested: commit after each real step
+- I decided: yes
+- Why: the company looks at GitHub history
+- Evidence: excerpt 2, `git log`
+
+## AI choices I accepted
+
+### 6. int8 model instead of the full one
+- AI measured both: 97.1% vs 97.9% recognised at 0.44; 10 MB vs 37 MB; int8 not faster here.
+- Chosen for size, in line with decision 1.
+
+### 7. No mirror-image trick
+- AI first wrote the code with it, measured almost no gain for twice the work, and removed it.
+
+### 8. No web framework
+- Python's built-in server instead of FastAPI or Flask, to keep installation small.
+
+## Chat excerpts (copied from the real chat)
+
+### Excerpt 1: first prompt
+> me: hey i have to make an assingment for the company according to which they select me for
+> interview i select option A i attach the pdf file share by the company make it simple make
+> every thing documented and and try to make it lightweight so that it is edge deployble and
+> also make one doc in which explain everthing why you chose this alsgo or any thing
+
+### Excerpt 2: answers to the AI's questions
+> AI: OK to download [...] InsightFace buffalo_s models [...] to compare against [...]?
+> me: OpenCV models only
+>
+> AI: Who uses the app and how should it look?
+> me: company will check in his system so make it deployble
+>
+> AI: When the app is unsure about a face, what should it prefer?
+> me: Show 'maybe'
+>
+> AI: Should I create a git repo [...] and commit after each real step?
+> me: yes commit everstep if you want my github id i can give you
+
+### Excerpt 3: allowing the diagram tool
+> AI: May I download [archify] into a temporary folder, review its instructions, and run it?
+> me: Yes, download it
+
+## Full chat history
+See [chat-history/](chat-history/).

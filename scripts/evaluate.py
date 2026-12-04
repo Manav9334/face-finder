@@ -1,7 +1,8 @@
 """Measure accuracy on LFW the way the demo works: 50 people, one photo each,
 then probe with other photos of them (known) and of strangers (unknown).
 
-Thresholds are chosen on one half of the identities and reported on the other half.
+Results are printed for two separate halves of the identities, to check that a
+threshold that looks good on one half also holds on the other.
 
     python scripts/evaluate.py data/lfw_raw/lfw
 """
