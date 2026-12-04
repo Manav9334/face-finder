@@ -32,6 +32,14 @@ python -m venv .venv
 2. **Choose photo:** pick or drag in the group photo.
 3. Read the result on the photo and in the list.
 
+The dashboard also lets you:
+- click a tile (Recognised, Maybe, Unknown) to show only those faces;
+- click a face to compare it with the folder photo, then confirm or reject the name;
+- see who from the folder was **not seen** in the photo, and search by name;
+- zoom, and hide the names on the photo.
+
+When picking the folder, Windows hides the files inside it. That is normal: click **Upload**.
+
 | Colour | Meaning |
 |---|---|
 | Green | Recognised |

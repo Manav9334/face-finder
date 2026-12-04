@@ -41,16 +41,22 @@ AI asked me about downloads, app style, behaviour when unsure, and git.
 - Why: the company looks at GitHub history
 - Evidence: excerpt 2, `git log`
 
+### 6. An interactive dashboard
+- AI had built: one screen with the photo and a result list
+- I decided: make it a more interactive dashboard
+- Result: the AI chose the features (filter tiles, side-by-side comparison, confirm/reject, "not seen" list, search, zoom)
+- Evidence: excerpt 4, `git log`
+
 ## AI choices I accepted
 
-### 6. int8 model instead of the full one
+### 7. int8 model instead of the full one
 - AI measured both: 97.1% vs 97.9% recognised at 0.44; 10 MB vs 37 MB; int8 not faster here.
 - Chosen for size, in line with decision 1.
 
-### 7. No mirror-image trick
+### 8. No mirror-image trick
 - AI first wrote the code with it, measured almost no gain for twice the work, and removed it.
 
-### 8. No web framework
+### 9. No web framework
 - Python's built-in server instead of FastAPI or Flask, to keep installation small.
 
 ## Chat excerpts (copied from the real chat)
@@ -77,6 +83,9 @@ AI asked me about downloads, app style, behaviour when unsure, and git.
 ### Excerpt 3: allowing the diagram tool
 > AI: May I download [archify] into a temporary folder, review its instructions, and run it?
 > me: Yes, download it
+
+### Excerpt 4: after seeing the first version
+> me: ok make it more intractive dashboard
 
 ## Full chat history
 See [chat-history/](chat-history/).

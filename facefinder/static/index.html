@@ -19,6 +19,7 @@
         <p class="hint">One photo per person. The file name is the person's name.</p>
         <label class="button" for="folder">Open folder</label>
         <input id="folder" type="file" webkitdirectory multiple class="visually-hidden">
+        <p class="hint small">The folder window hides the files inside. Just click Upload.</p>
         <progress id="progress" value="0" max="1" hidden></progress>
         <p id="folderStatus" class="status" role="status"></p>
         <details id="problems" hidden>
@@ -37,29 +38,41 @@
         <input id="photo" type="file" accept="image/*" class="visually-hidden" disabled>
         <p id="photoStatus" class="status" role="status">Open a folder first.</p>
       </section>
-
-      <section class="card" id="resultsCard" hidden>
-        <h2><span class="step">3</span> Results</h2>
-        <p id="summary" class="status"></p>
-        <ol id="results"></ol>
-        <div class="actions">
-          <button id="saveImage" class="secondary">Save labelled photo</button>
-          <button id="saveCsv" class="secondary">Save list (CSV)</button>
-        </div>
-      </section>
     </aside>
 
-    <section id="stage" class="card">
-      <div id="empty">
-        <strong>Your group photo appears here</strong>
-        <span>Open the people folder, then choose or drop a photo.</span>
+    <div class="board">
+      <div id="stats" class="stats" role="group" aria-label="Filter faces">
+        <button data-filter="all" aria-pressed="true"><b>–</b>Faces</button>
+        <button data-filter="match" class="match" aria-pressed="false"><b>–</b>Recognised</button>
+        <button data-filter="maybe" class="maybe" aria-pressed="false"><b>–</b>Maybe</button>
+        <button data-filter="unknown" class="unknown" aria-pressed="false"><b>–</b>Unknown</button>
       </div>
-      <canvas id="canvas" hidden></canvas>
-      <ul class="legend">
-        <li class="match">Recognised</li>
-        <li class="maybe">Maybe (please check)</li>
-        <li class="unknown">Unknown</li>
-      </ul>
+
+      <section id="stage" class="card">
+        <div id="empty">
+          <strong>Your group photo appears here</strong>
+          <span>Open the people folder, then choose or drop a photo.</span>
+        </div>
+        <div id="viewport" hidden><canvas id="canvas"></canvas></div>
+        <div id="toolbar" class="toolbar" hidden>
+          <label><input type="checkbox" id="showLabels" checked> Names on photo</label>
+          <button id="zoomOut" aria-label="Zoom out">−</button>
+          <button id="zoomIn" aria-label="Zoom in">+</button>
+          <button id="saveImage">Save photo</button>
+          <button id="saveCsv">Save list (CSV)</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card panel">
+      <div id="detail" hidden></div>
+      <div class="tabs" role="group" aria-label="Lists">
+        <button data-tab="in" aria-pressed="true">In the photo</button>
+        <button data-tab="out" aria-pressed="false">Not seen</button>
+      </div>
+      <input id="search" type="search" placeholder="Search a name" aria-label="Search a name">
+      <p id="listNote" class="status">No results yet.</p>
+      <ol id="results" class="list"></ol>
     </section>
   </main>
   <script src="/app.js"></script>
