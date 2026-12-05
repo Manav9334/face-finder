@@ -13,7 +13,7 @@ MODELS = Path(__file__).resolve().parent.parent / "models"
 DETECTOR = MODELS / "face_detection_yunet_2023mar.onnx"
 RECOGNIZER = MODELS / "face_recognition_sface_2021dec_int8.onnx"
 
-# Cosine similarity cut-offs, chosen with scripts/evaluate.py (see docs/EXPLAINED.md).
+# Cosine similarity cut-offs, chosen with scripts/evaluate.py (see RESEARCH.md).
 MATCH_THRESHOLD = 0.44  # at or above: we name the person
 MAYBE_THRESHOLD = 0.36  # between the two: "maybe <name>"; below: unknown
 

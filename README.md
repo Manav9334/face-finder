@@ -1,72 +1,73 @@
-# FaceFinder: who is in the photo? (Task A)
+# Who is in the photo? (Task A)
 
-Open a folder of named portraits, add a group photo, and see who each person is.
-Runs fully offline on a normal laptop CPU. No GPU, no cloud, no online API.
+An office app that names the people in a group photo. You give it one photo of each person,
+then a group photo. It marks every face with a name, or "unknown" if the person is not in
+your list.
 
-## Install and run
+It runs on an ordinary laptop with no GPU. Nothing is sent over the internet.
 
-You need **Python 3.10 or newer** ([python.org](https://www.python.org/downloads/), tick "Add to PATH").
-The face models are already in the repo, so nothing else needs downloading.
+## Setup
 
-**Windows:** double-click `run.bat`.
-
-**Linux / macOS:** `sh run.sh`
-
-The first run installs two packages (OpenCV and NumPy) and **needs internet once**.
-After that it works with the network off. The page opens at http://127.0.0.1:8000
-(another free port is used if 8000 is busy; the terminal shows the address).
-
-Manual install, if you prefer:
+You need Python 3.10 or newer. On Windows, tick "Add to PATH" while installing it.
 
 ```
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-.venv\Scripts\python app.py
+git clone https://github.com/Manav9334/face-finder.git
+cd face-finder
 ```
 
-## How to use
+Then on Windows double-click `run.bat`. On Linux or macOS run `sh run.sh`.
 
-1. **Add the people.** Either way, the file name is the name (`Priya Sharma.jpg` becomes "Priya Sharma"):
-   - **Open folder** takes a whole folder and replaces the current list;
-   - **Add photos** takes one or more single photos and adds them to the list.
+The first start downloads two Python packages, OpenCV and NumPy, so it needs internet that
+one time. The face models are already in the repo. After setup you can turn the network off.
 
-   **Remove all people** empties the list. The browser may say it will "upload" the files;
-   they only go to the app on your own computer.
-2. **Choose photo:** pick or drag in the group photo.
-3. Read the result on the photo and in the list.
+The app opens in your browser at http://127.0.0.1:8000. If that port is busy it picks
+another one and prints the address in the terminal.
 
-The dashboard also lets you:
-- click a tile (Recognised, Maybe, Unknown) to show only those faces;
-- click a face to compare it with the folder photo, then confirm or reject the name;
-- see who from the folder was **not seen** in the photo, and search by name;
-- zoom, and hide the names on the photo.
+## Using it
 
-When picking the folder, Windows hides the files inside it. That is normal: click **Upload**.
+**1. Add people.** The file name becomes the person's name, so `Priya Sharma.jpg` is shown
+as Priya Sharma.
 
-| Colour | Meaning |
+- **Open folder** loads a whole folder and replaces the current list. Windows hides the files
+  in this window. Just click Upload.
+- **Add photos** adds one or several photos to the list.
+
+**2. Choose the group photo,** or drag it onto the page.
+
+**3. Read the result.**
+
+| Box colour | Meaning |
 |---|---|
 | Green | Recognised |
-| Orange, dashed, `Name?` | Maybe. A person should check |
-| Red | Unknown (not in the folder) |
+| Orange, dashed | Maybe. The name has a "?" and someone should check it |
+| Red | Unknown |
 
-You can save the labelled photo or the list as CSV.
+Click a face to see it next to the saved photo, and confirm or reject the name. The tiles at
+the top filter the faces. "Not seen" lists the people who are missing from the photo. You can
+save the labelled picture, or the list as a CSV file.
 
-Supported formats: JPG, PNG, BMP, WEBP. **HEIC (iPhone) is not supported**; export as JPG.
-Photos in sub-folders are ignored. Files without a detectable face are listed on screen.
+## What photos work
 
-## Tips for good results
+- JPG, PNG, BMP or WEBP. iPhone HEIC files need to be saved as JPG first.
+- One clear, front-facing face in each saved photo works best.
+- In the group photo, faces should be sharp and at least about 40 pixels wide.
+- Sub-folders are ignored. Any file the app could not use is listed on screen with the reason.
 
-- Folder photos: one clear, front-facing face each.
-- Group photo: faces at least about 40 pixels wide, not blurred or heavily covered.
+## How well it does
 
-## Check it yourself
+On the public LFW dataset, with 50 people and one photo each, 97.1% of known faces were
+recognised and 0.10% of strangers were wrongly given a confident name. LFW is easier than
+real office photos, so expect lower numbers there. Details and limits are in
+[RESEARCH.md](RESEARCH.md).
+
+## Tests and measurements
 
 ```
 .venv\Scripts\python -m unittest discover tests
 ```
 
-To rebuild the accuracy numbers, download [LFW](https://ndownloader.figshare.com/files/5976018)
-(about 180 MB), extract it to `data/lfw_raw/lfw`, then:
+To repeat the measurements, download [LFW](https://ndownloader.figshare.com/files/5976018)
+(about 180 MB), extract it to `data/lfw_raw/lfw`, and run:
 
 ```
 .venv\Scripts\python scripts\evaluate.py data\lfw_raw\lfw
@@ -74,21 +75,18 @@ To rebuild the accuracy numbers, download [LFW](https://ndownloader.figshare.com
 .venv\Scripts\python scripts\face_size.py data\demo
 ```
 
-`make_demo_data.py` creates a practice folder of 50 people and a 10-face group image.
+The second command also gives you a practice set: 50 people in `data\demo\people` and a
+group picture `data\demo\group.jpg`.
 
-## Documents
-
-- [docs/EXPLAINED.md](docs/EXPLAINED.md): every choice explained in simple words
-- [RESEARCH.md](RESEARCH.md): options compared
-- [ARCHITECTURE.md](ARCHITECTURE.md): diagram and trade-offs
-- [AI_COLLAB.md](AI_COLLAB.md): how the AI was used and steered
-
-## Layout
+## What is where
 
 ```
 app.py                 local web server
-facefinder/engine.py   detect, embed, match
+facefinder/engine.py   finds faces, compares them, picks names
 facefinder/static/     the web page
-models/                YuNet (MIT) and SFace int8 (Apache-2.0), with licences
-scripts/  tests/       measurements and tests
+models/                YuNet (MIT) and SFace (Apache-2.0) with their licences
+scripts/, tests/       measurements and tests
 ```
+
+More: [RESEARCH.md](RESEARCH.md) (what was compared), [ARCHITECTURE.md](ARCHITECTURE.md)
+(design and trade-offs) and [AI_COLLAB.md](AI_COLLAB.md) (how AI was used).
