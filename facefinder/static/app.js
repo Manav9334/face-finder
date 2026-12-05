@@ -6,6 +6,7 @@ const IMAGE_FILE = /\.(jpe?g|png|bmp|webp)$/i;
 
 let enrolled = 0;
 let busy = false;
+let lastPhoto = null;  // the group photo file, to re-check after people change
 let photo = null;   // ImageBitmap of the group photo
 let faces = [];
 let active = -1;    // face under the pointer
@@ -30,7 +31,7 @@ async function post(url, body) {
 function setBusy(value) {
   busy = value;
   const photoOff = value || !enrolled;
-  $("folder").disabled = value;
+  $("folder").disabled = $("singles").disabled = $("clearPeople").disabled = value;
   $("photo").disabled = photoOff;
   $("photoButton").setAttribute("aria-disabled", photoOff);
 }
@@ -57,30 +58,28 @@ function clearResults() {
   refresh();
 }
 
-// Step 1: send the folder's photos one by one, so progress is visible.
-$("folder").addEventListener("change", async (event) => {
-  // Only the folder itself, not sub-folders.
-  const files = [...event.target.files].filter((file) =>
+// Step 1: send people's photos one by one, so progress is visible.
+// replace = true starts a new list (folder); false adds to the current one.
+async function addPeople(chosen, replace) {
+  if (busy || !chosen.length) return;
+  // From a folder take only its own files, not sub-folders.
+  const files = chosen.filter((file) =>
     IMAGE_FILE.test(file.name) && file.webkitRelativePath.split("/").length <= 2);
-  const skipped = [...event.target.files]
+  const skipped = chosen
     .filter((file) => /\.(heic|heif|gif|tiff?|avif)$/i.test(file.name))
     .map((file) => `${file.name}: format not supported, save it as JPG`);
-  event.target.value = "";
-  const names = [], warnings = [];
-  enrolled = 0;
-  portraits.forEach((address) => URL.revokeObjectURL(address));
-  portraits.clear();
+  const warnings = [];
   clearResults();
   setBusy(true);
   $("progress").hidden = false;
+  $("progress").value = 0;
   $("progress").max = files.length || 1;
   try {
-    await post("/api/reset");
+    if (replace) await removeAll();
     for (const [index, file] of files.entries()) {
       $("folderStatus").textContent = `Reading ${index + 1} of ${files.length}…`;
       try {
         const reply = await post(`/api/enroll?filename=${encodeURIComponent(file.name)}`, file);
-        names.push(reply.name);
         portraits.set(reply.name, URL.createObjectURL(file));
         if (reply.warning) warnings.push(`${file.name}: ${reply.warning}`);
       } catch (error) {
@@ -88,27 +87,61 @@ $("folder").addEventListener("change", async (event) => {
       }
       $("progress").value = index + 1;
     }
-    enrolled = names.length;
-    $("folderStatus").textContent = files.length
-      ? `${enrolled} people ready.` : "No JPG, PNG, BMP or WEBP photos in that folder.";
-    $("photoStatus").textContent = enrolled ? "Choose or drop a group photo." : "Open a folder first.";
+    showPeople(files.length ? "" : "No JPG, PNG, BMP or WEBP photos chosen.");
   } catch (error) {
     $("folderStatus").textContent = error.message;
   }
   const issues = [...skipped, ...warnings];
   fillDetails("problems", issues, `${issues.length} file(s) need attention`);
-  fillDetails("people", names.sort((a, b) => a.localeCompare(b)));
   $("progress").hidden = true;
   setBusy(false);
   refresh();
+  if (enrolled && lastPhoto) identify(lastPhoto);  // update the answers for the new list
+}
+
+async function removeAll() {
+  await post("/api/reset");
+  portraits.forEach((address) => URL.revokeObjectURL(address));
+  portraits.clear();
+  enrolled = 0;
+}
+
+function showPeople(note) {
+  enrolled = portraits.size;
+  $("folderStatus").textContent = note || (enrolled ? `${enrolled} ${enrolled === 1 ? "person" : "people"} ready.` : "");
+  $("photoStatus").textContent = enrolled ? "Choose or drop a group photo." : "Add people first.";
+  $("clearPeople").hidden = !enrolled;
+  fillDetails("people", [...portraits.keys()].sort((a, b) => a.localeCompare(b)));
+}
+
+for (const [id, replace] of [["folder", true], ["singles", false]]) {
+  $(id).addEventListener("change", (event) => {
+    const chosen = [...event.target.files];
+    event.target.value = "";
+    addPeople(chosen, replace);
+  });
+}
+
+$("clearPeople").addEventListener("click", async () => {
+  if (busy) return;
+  try {
+    await removeAll();
+    clearResults();
+    fillDetails("problems", []);
+    showPeople();
+    setBusy(false);
+  } catch (error) {
+    $("folderStatus").textContent = error.message;
+  }
 });
 
 // Step 2: identify everyone in the group photo.
 async function identify(file) {
   if (!file || busy) return;
-  if (!enrolled) { $("photoStatus").textContent = "Open a folder first."; return; }
+  if (!enrolled) { $("photoStatus").textContent = "Add people first."; return; }
   clearResults();
   setBusy(true);
+  lastPhoto = file;
   $("photoStatus").textContent = "Looking for faces…";
   try {
     const started = performance.now();
@@ -147,7 +180,7 @@ const nameOf = (face) => stateOf(face) === "unknown" ? "Unknown" : face.name;
 const statusText = (face) =>
   face.review === "yes" ? "Confirmed by you" :
   face.review === "no" ? "Rejected by you" :
-  { match: "Recognised", maybe: "Maybe, please check", unknown: "Not in the folder" }[face.status];
+  { match: "Recognised", maybe: "Maybe, please check", unknown: "Not in your list" }[face.status];
 const visible = (face) => filter === "all" || stateOf(face) === filter;
 
 function element(tag, props = {}, ...children) {
@@ -213,8 +246,8 @@ function showDetail() {
     element("figure", {}, faceCrop(face, 240), element("figcaption", {}, "Group photo")));
   if (face.name) {
     compare.append(element("figure", {},
-      element("img", { src: portraits.get(face.name), alt: `Folder photo of ${face.name}` }),
-      element("figcaption", {}, "Folder photo")));
+      element("img", { src: portraits.get(face.name), alt: `Saved photo of ${face.name}` }),
+      element("figcaption", {}, "Saved photo")));
   }
   const title = element("h2", {}, `${selected + 1}. ${face.name || "Unknown"}`);
   const note = element("p", { className: "state" },
@@ -289,9 +322,9 @@ function refresh() {
     const absent = [...portraits.keys()].filter((name) => !present.has(name))
       .sort((a, b) => a.localeCompare(b));
     rows = absent.filter(found).map((name) => row("absent",
-      element("img", { src: portraits.get(name), alt: "", loading: "lazy" }), name, "In the folder"));
+      element("img", { src: portraits.get(name), alt: "", loading: "lazy" }), name, "In your list"));
     $("listNote").textContent = !photo ? "Add a group photo to see who is missing." :
-      `${absent.length} of ${portraits.size} people in the folder were not found in this photo.`;
+      `${absent.length} of ${portraits.size} people in your list were not found in this photo.`;
   }
   $("results").replaceChildren(...rows);
 }

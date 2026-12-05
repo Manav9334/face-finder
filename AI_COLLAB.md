@@ -47,16 +47,22 @@ AI asked me about downloads, app style, behaviour when unsure, and git.
 - Result: the AI chose the features (filter tiles, side-by-side comparison, confirm/reject, "not seen" list, search, zoom)
 - Evidence: excerpt 4, `git log`
 
+### 7. Folder or single photos
+- AI had built: people could only be added by opening a folder
+- I decided: allow single photos as well as a folder, whichever is needed
+- Result: "Add photos" next to "Open folder"; the folder option stays because the brief requires it
+- Evidence: excerpt 5, `git log`
+
 ## AI choices I accepted
 
-### 7. int8 model instead of the full one
+### 8. int8 model instead of the full one
 - AI measured both: 97.1% vs 97.9% recognised at 0.44; 10 MB vs 37 MB; int8 not faster here.
 - Chosen for size, in line with decision 1.
 
-### 8. No mirror-image trick
+### 9. No mirror-image trick
 - AI first wrote the code with it, measured almost no gain for twice the work, and removed it.
 
-### 9. No web framework
+### 10. No web framework
 - Python's built-in server instead of FastAPI or Flask, to keep installation small.
 
 ## Chat excerpts (copied from the real chat)
@@ -86,6 +92,10 @@ AI asked me about downloads, app style, behaviour when unsure, and git.
 
 ### Excerpt 4: after seeing the first version
 > me: ok make it more intractive dashboard
+
+### Excerpt 5: choosing how to add people
+> me: some changes in ui do not want to select folder can select single image and folder both
+> whatever reqired and then push the changes on git
 
 ## Full chat history
 See [chat-history/](chat-history/).

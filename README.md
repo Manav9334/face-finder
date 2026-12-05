@@ -26,9 +26,12 @@ python -m venv .venv
 
 ## How to use
 
-1. **Open folder:** pick the folder with one photo per person. The file name is the name
-   (`Priya Sharma.jpg` becomes "Priya Sharma"). The browser may say it will "upload" the
-   files; they only go to the app on your own computer.
+1. **Add the people.** Either way, the file name is the name (`Priya Sharma.jpg` becomes "Priya Sharma"):
+   - **Open folder** takes a whole folder and replaces the current list;
+   - **Add photos** takes one or more single photos and adds them to the list.
+
+   **Remove all people** empties the list. The browser may say it will "upload" the files;
+   they only go to the app on your own computer.
 2. **Choose photo:** pick or drag in the group photo.
 3. Read the result on the photo and in the list.
 

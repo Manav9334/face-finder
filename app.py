@@ -53,7 +53,7 @@ class Gallery:
         image = engine.decode_image(data)
         with self.lock:
             if not self.people:
-                raise ValueError("Open a folder of people first.")
+                raise ValueError("Add people first.")
             faces = self.engine.detect(image)
             vectors = [self.engine.embed(image, face) for face in faces]
             names = list(self.people)
