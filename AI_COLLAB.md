@@ -76,13 +76,20 @@ AI asked me about downloads, app style, behaviour when unsure, and git.
 
 ## Chat excerpts (copied from the real chat)
 
+The quoted lines are exactly as typed. Each "In short" line is a formal restatement added
+afterwards, not part of the chat.
+
 ### Excerpt 1: first prompt
+In short: I selected Task A and asked for a simple, well documented and lightweight solution suitable for edge deployment, with a document explaining the choice of algorithms.
+
 > me: hey i have to make an assingment for the company according to which they select me for
 > interview i select option A i attach the pdf file share by the company make it simple make
 > every thing documented and and try to make it lightweight so that it is edge deployble and
 > also make one doc in which explain everthing why you chose this alsgo or any thing
 
 ### Excerpt 2: answers to the AI's questions
+In short: I limited the downloads to the OpenCV models, required easy deployment on the company's system, chose a "maybe" result for uncertain faces and asked for a commit at every step.
+
 > AI: OK to download [...] InsightFace buffalo_s models [...] to compare against [...]?
 > me: OpenCV models only
 >
@@ -100,9 +107,13 @@ AI asked me about downloads, app style, behaviour when unsure, and git.
 > me: Yes, download it
 
 ### Excerpt 4: after seeing the first version
+In short: I asked for the interface to be developed into a more interactive dashboard.
+
 > me: ok make it more intractive dashboard
 
 ### Excerpt 5: choosing how to add people
+In short: I asked that people can be added from individual photos as well as from a folder, and that the changes be pushed to Git.
+
 > me: some changes in ui do not want to select folder can select single image and folder both
 > whatever reqired and then push the changes on git
 
