@@ -1,8 +1,15 @@
 # Working with the AI
 
-Tool: Claude Code (Claude Sonnet 5.5). The AI wrote the code, ran the measurements and drafted
-these documents. The decisions below are separated into the ones I made and the ones the AI
-made that I accepted, so it is clear who did what.
+Tool: Claude Code (Claude Sonnet 5.5).
+
+## Who did what
+
+| Me | The AI |
+|---|---|
+| Chose Task A and set the goals: simple, lightweight, edge deployable, documented | Wrote the code and the tests |
+| Answered its questions on models, deployment, unsure faces and git | Ran the accuracy, speed and face-size measurements |
+| Asked for changes after seeing the app: dashboard, single photos, a plainer README | Chose the details of those changes |
+| Approved downloads, signed in to GitHub, tried the app and accepted the changes | Drafted the documents, committed and pushed |
 
 ## Shared understanding
 My first prompt asked for Task A, kept simple, fully documented, lightweight enough to deploy
@@ -20,7 +27,8 @@ AI asked me about downloads, app style, behaviour when unsure, and git.
 ### 2. Which models to download and compare
 - AI suggested: download both OpenCV and InsightFace models and compare them
 - I decided: OpenCV models only
-- Why: _TO FILL IN, in my own words_
+- Why: I did not state a reason in the chat. AI's note on the effect: fewer downloads and
+  dependencies, in line with decision 1
 - Evidence: excerpt 2. Cost of this choice: InsightFace was never measured.
 
 ### 3. Must run on the company's system
@@ -32,7 +40,8 @@ AI asked me about downloads, app style, behaviour when unsure, and git.
 ### 4. What to show when unsure
 - AI suggested: say "unknown" (its recommended option)
 - I decided: show "maybe", with the closest name
-- Why: _TO FILL IN, in my own words_
+- Why: I did not state a reason in the chat. AI's note on the effect: borderline faces go to
+  a person to check instead of being silently named or dropped
 - Evidence: excerpt 2; thresholds in RESEARCH.md
 
 ### 5. Commit every step
