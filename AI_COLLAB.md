@@ -80,12 +80,9 @@ The quoted lines are exactly as typed. Each "In short" line is a formal restatem
 afterwards, not part of the chat.
 
 ### Excerpt 1: first prompt
-In short: I selected Task A and asked for a simple, well documented and lightweight solution suitable for edge deployment, with a document explaining the choice of algorithms.
+In short: I selected Task A and asked for a simple, well documented and lightweight solution suitable for edge deployment.
 
-> me: hey i have to make an assingment for the company according to which they select me for
-> interview i select option A i attach the pdf file share by the company make it simple make
-> every thing documented and and try to make it lightweight so that it is edge deployble and
-> also make one doc in which explain everthing why you chose this alsgo or any thing
+> me: I have selected Option A from the assignment provided by the company. Using the attached PDF as the primary reference, develop a complete, practical, and well-documented solution that addresses all the specified requirements. Keep the implementation simple, modular, efficient, and easy to understand, avoiding unnecessary complexity and dependencies. Give priority to lightweight algorithms and models that require minimal computational resources, memory, and processing time, making the solution suitable for deployment on resource-constrained edge devices.
 
 ### Excerpt 2: answers to the AI's questions
 In short: I limited the downloads to the OpenCV models, required easy deployment on the company's system, chose a "maybe" result for uncertain faces and asked for a commit at every step.
