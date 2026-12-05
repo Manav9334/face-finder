@@ -19,11 +19,7 @@ Only the chosen models were run here. Other rows are from reading, not from meas
 | Train our own classifier | Full control | One photo per person; the demo folder is unseen, so a classifier of fixed names cannot work | Rejected |
 | Cloud face APIs | Little code | Forbidden by the brief | Rejected |
 
-## Papers
-- Wu, Peng, Yu. [YuNet: A Tiny Millisecond-level Face Detector](https://link.springer.com/10.1007/s11633-023-1423-y), Machine Intelligence Research, 2023.
-- Zhong et al. [SFace: Sigmoid-Constrained Hypersphere Loss for Robust Face Recognition](https://arxiv.org/abs/2205.12010).
-- [OpenCV face detection and recognition tutorial](https://docs.opencv.org/5.0/tutorials/dnn/dnn_face/dnn_face.html).
-- [SFace model card](https://github.com/opencv/opencv_zoo/blob/main/models/face_recognition_sface/README.md): reports LFW accuracy 0.9940 (full) and 0.9932 (int8).
+
 
 ## Data
 [Labeled Faces in the Wild](https://ndownloader.figshare.com/files/5976018) (the copy scikit-learn uses). Public news photos of well-known people.
