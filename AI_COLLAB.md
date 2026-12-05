@@ -59,7 +59,8 @@ AI asked me about downloads, app style, behaviour when unsure, and git.
 ### 7. Folder or single photos
 - AI had built: people could only be added by opening a folder
 - I decided: allow single photos as well as a folder, whichever is needed
-- Result: "Add photos" next to "Open folder"; the folder option stays because the brief requires it
+- Result: "Add photos" was built next to "Open folder"
+- Later: after using it, I asked to remove it and keep only the folder, which is what the brief asks
 - Evidence: excerpt 5, `git log`
 
 ## AI choices I accepted
@@ -113,6 +114,11 @@ In short: I asked that people can be added from individual photos as well as fro
 
 > me: some changes in ui do not want to select folder can select single image and folder both
 > whatever reqired and then push the changes on git
+
+### Excerpt 6: going back to folder only
+In short: I asked to remove single photo adding and keep only the folder option.
+
+> me: ok one more change remove the add single photo part take only folder part
 
 ## Full chat history
 See [chat-history/](chat-history/).

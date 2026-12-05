@@ -19,10 +19,7 @@
         <p class="hint">One photo per person. The file name is the person's name.</p>
         <label class="button" for="folder">Open folder</label>
         <input id="folder" type="file" webkitdirectory multiple class="visually-hidden">
-        <label class="button secondary" for="singles">Add photos</label>
-        <input id="singles" type="file" accept="image/*" multiple class="visually-hidden">
-        <p class="hint small"><b>Open folder</b> replaces the list (its window hides the files: just click Upload).
-          <b>Add photos</b> adds one or more people to it.</p>
+        <p class="hint small">The folder window hides the files inside. Just click Upload.</p>
         <button id="clearPeople" class="secondary" hidden>Remove all people</button>
         <progress id="progress" value="0" max="1" hidden></progress>
         <p id="folderStatus" class="status" role="status"></p>
@@ -40,7 +37,7 @@
         <h2><span class="step">2</span> Group photo</h2>
         <label class="button" for="photo" id="photoButton" aria-disabled="true">Choose photo</label>
         <input id="photo" type="file" accept="image/*" class="visually-hidden" disabled>
-        <p id="photoStatus" class="status" role="status">Add people first.</p>
+        <p id="photoStatus" class="status" role="status">Open a folder first.</p>
       </section>
     </aside>
 
@@ -55,7 +52,7 @@
       <section id="stage" class="card">
         <div id="empty">
           <strong>Your group photo appears here</strong>
-          <span>Add people, then choose or drop a group photo.</span>
+          <span>Open a folder, then choose or drop a group photo.</span>
         </div>
         <div id="viewport" hidden><canvas id="canvas"></canvas></div>
         <div id="toolbar" class="toolbar" hidden>

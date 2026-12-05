@@ -25,12 +25,9 @@ another one and prints the address in the terminal.
 
 ## Using it
 
-**1. Add people.** The file name becomes the person's name, so `Priya Sharma.jpg` is shown
-as Priya Sharma.
-
-- **Open folder** loads a whole folder and replaces the current list. Windows hides the files
-  in this window. Just click Upload.
-- **Add photos** adds one or several photos to the list.
+**1. Open folder.** Pick the folder with one photo per person. The file name becomes the
+person's name, so `Priya Sharma.jpg` is shown as Priya Sharma. Windows hides the files in
+this window. Just click Upload.
 
 **2. Choose the group photo,** or drag it onto the page.
 

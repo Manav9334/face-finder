@@ -31,7 +31,7 @@ async function post(url, body) {
 function setBusy(value) {
   busy = value;
   const photoOff = value || !enrolled;
-  $("folder").disabled = $("singles").disabled = $("clearPeople").disabled = value;
+  $("folder").disabled = $("clearPeople").disabled = value;
   $("photo").disabled = photoOff;
   $("photoButton").setAttribute("aria-disabled", photoOff);
 }
@@ -59,8 +59,8 @@ function clearResults() {
 }
 
 // Step 1: send people's photos one by one, so progress is visible.
-// replace = true starts a new list (folder); false adds to the current one.
-async function addPeople(chosen, replace) {
+// Opening a folder starts a new list.
+async function openFolder(chosen) {
   if (busy || !chosen.length) return;
   // From a folder take only its own files, not sub-folders.
   const files = chosen.filter((file) =>
@@ -75,7 +75,7 @@ async function addPeople(chosen, replace) {
   $("progress").value = 0;
   $("progress").max = files.length || 1;
   try {
-    if (replace) await removeAll();
+    await removeAll();
     for (const [index, file] of files.entries()) {
       $("folderStatus").textContent = `Reading ${index + 1} of ${files.length}…`;
       try {
@@ -87,7 +87,7 @@ async function addPeople(chosen, replace) {
       }
       $("progress").value = index + 1;
     }
-    showPeople(files.length ? "" : "No JPG, PNG, BMP or WEBP photos chosen.");
+    showPeople(files.length ? "" : "No JPG, PNG, BMP or WEBP photos in that folder.");
   } catch (error) {
     $("folderStatus").textContent = error.message;
   }
@@ -109,18 +109,16 @@ async function removeAll() {
 function showPeople(note) {
   enrolled = portraits.size;
   $("folderStatus").textContent = note || (enrolled ? `${enrolled} ${enrolled === 1 ? "person" : "people"} ready.` : "");
-  $("photoStatus").textContent = enrolled ? "Choose or drop a group photo." : "Add people first.";
+  $("photoStatus").textContent = enrolled ? "Choose or drop a group photo." : "Open a folder first.";
   $("clearPeople").hidden = !enrolled;
   fillDetails("people", [...portraits.keys()].sort((a, b) => a.localeCompare(b)));
 }
 
-for (const [id, replace] of [["folder", true], ["singles", false]]) {
-  $(id).addEventListener("change", (event) => {
-    const chosen = [...event.target.files];
-    event.target.value = "";
-    addPeople(chosen, replace);
-  });
-}
+$("folder").addEventListener("change", (event) => {
+  const chosen = [...event.target.files];
+  event.target.value = "";
+  openFolder(chosen);
+});
 
 $("clearPeople").addEventListener("click", async () => {
   if (busy) return;
@@ -138,7 +136,7 @@ $("clearPeople").addEventListener("click", async () => {
 // Step 2: identify everyone in the group photo.
 async function identify(file) {
   if (!file || busy) return;
-  if (!enrolled) { $("photoStatus").textContent = "Add people first."; return; }
+  if (!enrolled) { $("photoStatus").textContent = "Open a folder first."; return; }
   clearResults();
   setBusy(true);
   lastPhoto = file;

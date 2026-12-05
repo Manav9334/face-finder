@@ -28,7 +28,7 @@ h2 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 1
   font-weight: 600; text-align: center; cursor: pointer; }
 .button[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
 .secondary { margin-top: 8px; }
-.button.secondary, button.secondary { background: transparent; color: var(--accent); }
+button.secondary { background: transparent; color: var(--accent); }
 .button[for="folder"] { margin-top: 0; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; opacity: 0; }
 input:focus-visible + * { outline: 2px solid var(--accent); }
